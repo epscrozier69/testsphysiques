@@ -1,0 +1,31 @@
+# Manuel utilisateur – Tests Phys EPS
+
+## Installer l'application (PWA)
+
+L'application s'installe comme une vraie application et fonctionne ensuite **hors connexion**.
+
+Prérequis : l'application doit être servie en **https** (ex. GitHub Pages). Un simple fichier ouvert depuis le disque ne peut pas être installé.
+
+1. Ouvrir l'adresse de l'application **une première fois en ligne** (Chrome sur la tablette Samsung Galaxy S10+).
+2. Attendre quelques secondes le temps du chargement (la bande son du test d'endurance est mise en cache).
+3. Menu ⋮ de Chrome → **Installer l'application** (ou « Ajouter à l'écran d'accueil »).
+4. L'icône **Tests Phys EPS** apparaît sur l'écran d'accueil ; elle s'ouvre en plein écran.
+
+Sur ordinateur : Chrome/Edge → icône d'installation dans la barre d'adresse.
+
+## Utilisation hors connexion
+
+- Après la première ouverture en ligne, l'application démarre sans réseau.
+- La synchronisation Google Sheets reprend dès que le réseau est de retour ; son échec n'empêche jamais l'application de fonctionner.
+
+## Mises à jour automatiques
+
+À chaque ouverture de l'application **avec une connexion internet**, la dernière version publiée sur GitHub est récupérée automatiquement (tablette comme ordinateur). Sans connexion, la dernière version déjà chargée est utilisée. Rien à faire de votre côté.
+
+## Numéro de version
+
+Le numéro de version s'affiche sous le titre, au format **JJ/MM/AAAA-N** (date de la mise à jour, N = numéro de la mise à jour du jour). Il permet de vérifier que l'appareil a bien la dernière version.
+
+## Sauvegarde
+
+Utiliser la fonction d'export JSON de l'application pour sauvegarder régulièrement les données.
