@@ -316,7 +316,8 @@ footer.app-footer{text-align:center;color:var(--muted);font-size:.78rem;padding:
     <div>
       <h1>EPS Joliot Curie - Tests Physiques</h1>
       <p>Suivi des tests physiques 6ème à 3ème : endurance, vitesse, force</p>
-      <p id="appVersion" style="font-size:.7rem;opacity:.75;">Version 06/12/2026-1</p>
+      <p id="appVersion" style="font-size:.7rem;opacity:.75;">Version 07/12/2026-1</p>
+      <p id="offlineStatus" style="font-size:.7rem;opacity:.85;"></p>
     </div>
     <div id="globalSyncBar" class="row-flex hidden">
       <button class="btn-secondary" onclick="synchroniserTout()">🔄 Synchroniser</button>
@@ -3258,11 +3259,26 @@ document.addEventListener('DOMContentLoaded', ()=>{
   }
   autoLoadAllFromSheet();
 });
-if('serviceWorker' in navigator){
-  window.addEventListener('load', ()=>{
-    navigator.serviceWorker.register('sw.js').catch(err=>console.warn('Service worker non enregistré', err));
-  });
+// Enregistré tout de suite : l'événement "load" attendrait la bande son (24 Mo).
+async function prepareOffline(){
+  const el = document.getElementById('offlineStatus');
+  const AUDIO = 'assets/25QP61_bande_son_test_endurance.mp3';
+  try{
+    await navigator.serviceWorker.register('sw.js');
+  }catch(err){
+    // hors ligne ou navigateur restrictif : une installation déjà faite reste utilisable
+    console.warn('Service worker non enregistré', err);
+  }
+  await navigator.serviceWorker.ready;
+  const cache = await caches.open('tests-phys-eps');
+  if(!await cache.match(AUDIO)){
+    el.textContent = '✔ Prête hors connexion — bande son en cours de téléchargement…';
+    try{ await cache.add(AUDIO); }
+    catch(err){ el.textContent = '✔ Prête hors connexion — ⚠ bande son non téléchargée (rouvrir avec du réseau)'; return; }
+  }
+  el.textContent = '✔ Prête hors connexion (bande son incluse)';
 }
+if('serviceWorker' in navigator) prepareOffline();
 </script>
 </body>
 </html>

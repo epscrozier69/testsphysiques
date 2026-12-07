@@ -2,6 +2,8 @@
 // (et mise en cache). Sans connexion (ou réseau trop lent), la copie en cache est utilisée.
 const CACHE_NAME = 'tests-phys-eps';
 const SHELL = [
+  './',
+  'index.html',
   'testsphysiques.html',
   'manifest.webmanifest',
   'icons/icon-192.png',
@@ -9,14 +11,13 @@ const SHELL = [
   'icons/icon-512-maskable.png',
   'icons/apple-touch-icon.png'
 ];
-// Fichier lourd : mis en cache sans bloquer l'installation, puis servi depuis le cache.
+// Fichier lourd : téléchargé par la page après l'installation (jamais pendant), puis servi depuis le cache.
 const AUDIO = 'assets/25QP61_bande_son_test_endurance.mp3';
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then(async (cache) => {
       await Promise.all(SHELL.map((u) => cache.add(new Request(u, { cache: 'reload' }))));
-      await cache.add(AUDIO).catch(() => {});
     })
   );
   self.skipWaiting();
@@ -25,7 +26,7 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then((names) =>
-      Promise.all(names.filter((n) => n !== CACHE_NAME).map((n) => caches.delete(n)))
+      Promise.all(names.filter((n) => n.startsWith('tests-phys-eps') && n !== CACHE_NAME).map((n) => caches.delete(n)))
     ).then(() => self.clients.claim())
   );
 });
@@ -60,7 +61,7 @@ self.addEventListener('fetch', (event) => {
     const cache = await caches.open(CACHE_NAME);
     try {
       const ctrl = new AbortController();
-      const timer = setTimeout(() => ctrl.abort(), 5000);
+      const timer = setTimeout(() => ctrl.abort(), 3000);
       const res = await fetch(req, { cache: 'no-cache', signal: ctrl.signal });
       clearTimeout(timer);
       if (res && res.ok) cache.put(req, res.clone());

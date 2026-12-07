@@ -29,3 +29,7 @@ Le numéro de version s'affiche sous le titre, au format **JJ/MM/AAAA-N** (date 
 ## Sauvegarde
 
 Utiliser la fonction d'export JSON de l'application pour sauvegarder régulièrement les données.
+
+## Vérifier que l'application est prête hors connexion
+
+Avec du réseau, ouvrir l'application et attendre le message sous le numéro de version : **« ✔ Prête hors connexion (bande son incluse) »**. La bande son pèse 24 Mo : sur un wifi lent, cela peut prendre quelques minutes. Faire cette vérification une fois **sur chaque appareil**, avant de partir sur le terrain.
