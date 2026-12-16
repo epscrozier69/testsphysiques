@@ -33,3 +33,7 @@ Utiliser la fonction d'export JSON de l'application pour sauvegarder régulière
 ## Vérifier que l'application est prête hors connexion
 
 Avec du réseau, ouvrir l'application et attendre le message sous le numéro de version : **« ✔ Prête hors connexion (bande son incluse) »**. La bande son pèse 24 Mo : sur un wifi lent, cela peut prendre quelques minutes. Faire cette vérification une fois **sur chaque appareil**, avant de partir sur le terrain.
+
+## Affichage des tests d’endurance
+
+Les tableaux s’ajustent à la largeur de l’écran. Sur tablette, les groupes A et B sont l’un sous l’autre, en pleine largeur ; sur un grand écran d’ordinateur, ils sont côte à côte.

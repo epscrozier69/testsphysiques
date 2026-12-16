@@ -242,8 +242,16 @@ tr.row-current td{outline:2px solid var(--primary);outline-offset:-2px;}
 .podium-garcon,.podium-fille{display:inline-block;padding:2px 9px;border-radius:999px;color:#fff;font-weight:700;}
 .podium-garcon{background:var(--garcon);}
 .podium-fille{background:var(--fille);}
-.ll-columns{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
-@media(max-width:820px){.ll-columns{grid-template-columns:1fr;}}
+/* Tableaux d'endurance : toujours contenus dans la largeur de l'écran (sinon la
+   tablette dézoome toute la page). Deux groupes côte à côte seulement si l'écran
+   est assez large, sinon l'un sous l'autre en pleine largeur. */
+.ll-columns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;}
+.ll-columns table{min-width:0;}
+.ll-columns th,.ll-columns td{padding:4px 3px;}
+.ll-columns .table-wrapper table td:first-child{white-space:normal;width:24%;}
+.ll-columns td select,.ll-columns td input{padding:4px 2px;}
+@media(max-width:1500px){.ll-columns{grid-template-columns:minmax(0,1fr);}}
+@media(min-width:1501px){main{max-width:1800px;}}
 .ll-live{
   font-size:1rem;font-weight:700;background:#0f172a;color:#fff;
   padding:10px 14px;border-radius:10px;display:inline-block;
@@ -316,7 +324,7 @@ footer.app-footer{text-align:center;color:var(--muted);font-size:.78rem;padding:
     <div>
       <h1>EPS Joliot Curie - Tests Physiques</h1>
       <p>Suivi des tests physiques 6ème à 3ème : endurance, vitesse, force</p>
-      <p id="appVersion" style="font-size:.7rem;opacity:.75;">Version 07/12/2026-1</p>
+      <p id="appVersion" style="font-size:.7rem;opacity:.75;">Version 16/12/2026-1</p>
       <p id="offlineStatus" style="font-size:.7rem;opacity:.85;"></p>
     </div>
     <div id="globalSyncBar" class="row-flex hidden">
